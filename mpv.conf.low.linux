@@ -173,6 +173,8 @@ profile=battery
 profile-desc="Mode full performa: Vulkan + NVDEC, scaler lebih bagus, cache lebih lega"
 gpu-api=vulkan
 vulkan-device="NVIDIA GeForce GTX 1050"
+## Pulihkan ArtCNN yang dikosongkan [battery] saat charger dicolok di tengah pemutaran.
+glsl-shaders="~~/shaders/ArtCNN_C4F16.glsl"
 hwdec=nvdec,auto-safe
 hwdec-extra-frames=8
 video-sync=audio
