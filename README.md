@@ -90,7 +90,7 @@ audio di folder yang sama tidak ikut), dengan urutan natural.
 | `pause-when-minimize.lua` | [mpv TOOLS](https://github.com/mpv-player/mpv/blob/master/TOOLS/lua/pause-when-minimize.lua) | Pause saat jendela di-minimize |
 | `playlistmanager.lua` | [jonniek](https://github.com/jonniek/mpv-playlistmanager), dipatch | Playlist manager |
 | `power-profile.lua` | lokal | Profil daya otomatis |
-| `show_chapters.lua` | dipatch | Daftar chapter di pojok kiri bawah |
+| `show_chapters.lua` | [oltodosel](https://gh.ali360.cloudns.ch/oltodosel/mpv-scripts), dipatch | Daftar chapter di pojok kiri bawah |
 | `sub-osc-margin.lua` | lokal | Menaikkan subtitle (termasuk ASS) di atas bar OSC selama bar tampil |
 | `sub-size-normalize.lua` | lokal | Menjaga dialog ASS selalu seukuran `sub-font-size`; style catatan/papan tetap proporsional |
 | `thumbfast.lua` | [po5](https://github.com/po5/thumbfast), dipatch | Thumbnail saat hover seekbar, lewat OSC Preview API |
@@ -134,6 +134,54 @@ layar tidak ikut di-upscale.
 Semua style subtitle memakai **Gandhi Sans** tebal dari `fonts/` dengan
 `sub-ass-override=scale`, jadi ukuran dan warna style asli (catatan, papan) tetap dipertahankan.
 Folder `fonts/` juga berisi Lexend, yang saat ini tidak dipakai config.
+
+## Lisensi
+
+`LICENSE` (Unlicense) hanya berlaku untuk file buatan repo ini: preset `mpv.conf.*`,
+`script-opts/`, serta `power-profile.lua`, `sub-osc-margin.lua`, dan `sub-size-normalize.lua`.
+File pihak ketiga tetap memakai lisensi aslinya. Repo ini hanya menyimpan file-file itu
+berdampingan (tidak menggabungkan kodenya), jadi lisensi permisif dan copyleft di bawah bisa
+dipakai bersama.
+
+`input.conf` sebagian besar (±80%) berisi komentar daftar shortcut bawaan dari
+[`etc/input.conf`](https://github.com/mpv-player/mpv/blob/master/etc/input.conf) mpv, jadi file ini
+mengikuti lisensi mpv (GPLv2+ untuk mpv secara keseluruhan, teks di
+[`licenses/GPL-2.0.txt`](licenses/GPL-2.0.txt)), bukan Unlicense.
+
+### Script
+
+| Script | Lisensi | Teks lisensi |
+|---|---|---|
+| `delete_current_file.lua` | GPL-2.0 (stax76), dimodifikasi | [`licenses/GPL-2.0.txt`](licenses/GPL-2.0.txt) |
+| `pause-when-minimize.lua` | Lisensi mpv: GPLv2+ untuk mpv secara keseluruhan (file ini tanpa header lisensi) | [`licenses/GPL-2.0.txt`](licenses/GPL-2.0.txt) |
+| `show_chapters.lua` | MIT, © 2018 oltodosel, dimodifikasi | [`licenses/show_chapters-MIT.txt`](licenses/show_chapters-MIT.txt) |
+| `thumbfast.lua` | MPL-2.0 (po5), dimodifikasi | [`licenses/MPL-2.0.txt`](licenses/MPL-2.0.txt) (pemberitahuan MPL juga ada di header script) |
+| `playlistmanager.lua` | Unlicense (jonniek) | Tidak wajib disertakan |
+| `change-OSD-media-title.lua` | Repo asal tidak mencantumkan lisensi; file ini sudah ditulis ulang dan hanya mempertahankan format judulnya | — |
+
+Teks lisensi script disimpan di `licenses/`, bukan di `scripts/`, karena mpv mencoba memuat setiap
+file di `scripts/` sebagai script.
+
+### Shader
+
+| Shader | Lisensi | Teks lisensi |
+|---|---|---|
+| `ArtCNN_C4F16.glsl`, `ArtCNN_C4F32.glsl`, `ArtCNN_C4F32_DS.glsl` | MIT, © 2024 Joao Chrisostomo, Kacper Michajłow | Di header file |
+| `FSR.glsl` | MIT, © 2021 Advanced Micro Devices (port mpv oleh agyild) | Di header file |
+| `NVScaler.glsl`, `NVSharpen.glsl` | MIT, © 2022 NVIDIA Corporation | Di header file |
+| `nnedi3-nns128-win8x4.hook` | LGPL-3.0 atau lebih baru (bjin) | [`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt) dan [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt) (LGPLv3 dibangun di atas GPLv3) |
+
+### Font
+
+Teks lisensi disertakan di samping file fontnya:
+
+| Font | Pembuat | Lisensi |
+|---|---|---|
+| Gandhi Sans | Librerías Gandhi S.A. de C.V. (desain: Cristóbal Henestrosa & Raúl Plancarte) | [`fonts/GandhiSans-LICENSE.txt`](fonts/GandhiSans-LICENSE.txt): gratis dipakai dan didistribusikan, tetapi tidak boleh dimodifikasi atau dijual |
+| [Lexend](https://github.com/googlefonts/lexend) | The Lexend Project Authors (Bonnie Shaver-Troup, Thomas Jockin) | [SIL Open Font License 1.1](fonts/Lexend-OFL.txt) |
+
+File `.txt` di `fonts/` aman: libass hanya memuat file font yang valid, dan file lain diabaikan tanpa
+peringatan.
 
 ## Lihat juga
 

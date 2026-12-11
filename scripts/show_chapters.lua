@@ -1,5 +1,9 @@
 -- show chapters and their time at the bottom left corner
 -- the timings get proportionally adjusted at different speeds
+--
+-- Source: https://gh.ali360.cloudns.ch/oltodosel/mpv-scripts (show_chapters.lua)
+-- Copyright (c) 2018 oltodosel, MIT License (see licenses/show_chapters-MIT.txt).
+-- Local changes: HOTKEY 'Meta+c' -> 'c'; mp.set_osd_ass replaced with an OSD overlay.
 
 ----------------------------------------
 CHAPTERS_TO_SHOW = 10

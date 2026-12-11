@@ -2,12 +2,13 @@
 --[[
 
     https://github.com/stax76/mpv-scripts
+    License: GNU GPL v2 (see licenses/GPL-2.0.txt in this config).
 
     This script instantly deletes the file that is currently playing
     via keyboard shortcut, the file is moved to the recycle bin and
     removed from the playlist.
 
-    Local patch: on Linux the file is moved to the FreeDesktop trash in pure
+    Modified 2026-12-12 (local patch): on Linux the file is moved to the FreeDesktop trash in pure
     Lua (no trash-cli): the home trash for files on the same filesystem as
     $XDG_DATA_HOME, otherwise $topdir/.Trash-$uid on the file's own mount.
     Missing trash folders are created with LuaJIT ffi mkdir.
