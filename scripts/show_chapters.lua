@@ -17,6 +17,8 @@ AUTOSTART_IN_PATHS = {
 ----------------------------------------
 
 local assdraw = require('mp.assdraw')
+-- mp.set_osd_ass is the legacy API; an OSD overlay is its replacement.
+local overlay = mp.create_osd_overlay("ass-events")
 
 function disp_time(time)
     local hours = math.floor(time/3600)
@@ -107,7 +109,9 @@ function show_chapters()
         end
     end
 
-    mp.set_osd_ass(osd_w, osd_h, ass.text)
+    overlay.res_x, overlay.res_y = osd_w, osd_h
+    overlay.data = ass.text
+    overlay:update()
 end
 
 function started()
@@ -130,7 +134,7 @@ function show_hide()
 	if running == true then
         running = false
         observation_active = false
-        mp.set_osd_ass(0, 0, "{}")
+        overlay:remove()
         mp.unobserve_property(show_chapters)
 	else
 		running = true
