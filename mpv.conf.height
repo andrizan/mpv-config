@@ -27,6 +27,8 @@ title='${media-title} - mpv'
 ## Playlist dari folder file yang dibuka (bawaan mpv, pengganti autoload.lua).
 ## "same": hanya file sejenis, jadi gambar/audio di folder video tidak ikut masuk playlist.
 autocreate-playlist=same
+## Buka file berikutnya di playlist sebelum file sekarang selesai, supaya pindah episode lebih cepat.
+prefetch-playlist=yes
 keep-open=yes
 force-window=immediate
 

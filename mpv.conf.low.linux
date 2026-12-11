@@ -19,6 +19,8 @@ title='${filename} - mpv'
 ## Playlist dari folder file yang dibuka (bawaan mpv, pengganti autoload.lua).
 ## "same": hanya file sejenis, jadi gambar/audio di folder video tidak ikut masuk playlist.
 autocreate-playlist=same
+## Buka file berikutnya di playlist sebelum file sekarang selesai, supaya pindah episode lebih cepat.
+prefetch-playlist=yes
 keep-open=no
 
 ## ===================================================================
@@ -180,8 +182,11 @@ vulkan-device="NVIDIA GeForce GTX 1050"
 ## Pulihkan ArtCNN yang dikosongkan [battery] saat charger dicolok di tengah pemutaran.
 glsl-shaders="~~/shaders/ArtCNN_C4F16.glsl"
 hwdec=nvdec,auto-safe
-video-sync=audio
-interpolation=no
+## Gerakan 24 fps lebih halus di layar 60 Hz (interpolasi oversample, beban GPU naik ±6-9 poin).
+## [battery] mengembalikan video-sync=audio dan interpolation=no.
+video-sync=display-resample
+interpolation=yes
+tscale=oversample
 scale=spline36
 cscale=spline36
 dscale=mitchell

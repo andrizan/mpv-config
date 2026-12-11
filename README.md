@@ -56,7 +56,7 @@ di tengah pemutaran, tanpa perlu membuka ulang mpv.
 | Status | Profil | Isi (`mpv.conf.low.linux`) |
 |---|---|---|
 | Charger dicabut | `battery` | Render di Vega 8 + VA-API, tanpa shader/deband, disk dibaca per blok ±10 menit supaya HDD bisa diam |
-| Charger dicolok | `full-performance` | Render di GTX 1050 + NVDEC, ArtCNN C4F16, deband, cache lebih besar |
+| Charger dicolok | `full-performance` | Render di GTX 1050 + NVDEC, ArtCNN C4F16, deband, interpolasi (`display-resample` + `tscale=oversample`) supaya gerakan 24 fps halus di layar 60 Hz, cache lebih besar |
 
 Opsi ada di `script-opts/power-profile.conf`. Profil juga bisa dipanggil manual, termasuk
 aliasnya (`baterai`, `bateray`, `full-performa`):
@@ -79,7 +79,8 @@ mpv --profile=full-performance "video.mkv"
 
 Playlist dibuat otomatis dari folder file yang dibuka lewat opsi bawaan
 `autocreate-playlist=same`: hanya file sejenis yang masuk (saat membuka video, gambar dan
-audio di folder yang sama tidak ikut), dengan urutan natural.
+audio di folder yang sama tidak ikut), dengan urutan natural. Dengan `prefetch-playlist=yes`, file
+berikutnya sudah dibuka sebelum file sekarang selesai, jadi pindah episode lebih cepat.
 
 ## Script
 
