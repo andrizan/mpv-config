@@ -157,6 +157,9 @@ sigmoid-upscaling=no
 dither=no
 deband=no
 hdr-compute-peak=no
+## Jangan kirim info warna/luminans video ke compositor: di KDE (EDR "always"), info itu
+## membuat KWin mengambil alih backlight selama video diputar.
+target-colorspace-hint=no
 cache=yes
 demuxer-max-bytes=150M
 demuxer-max-back-bytes=50M
@@ -203,6 +206,8 @@ deband-threshold=32
 deband-range=12
 deband-grain=16
 hdr-compute-peak=yes
+## Kembalikan target-colorspace-hint dari [battery] saat charger dicolok.
+target-colorspace-hint=auto
 cache=yes
 demuxer-max-bytes=500M
 demuxer-max-back-bytes=150M

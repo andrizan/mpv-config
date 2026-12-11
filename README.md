@@ -55,7 +55,7 @@ di tengah pemutaran, tanpa perlu membuka ulang mpv.
 
 | Status | Profil | Isi (`mpv.conf.low.linux`) |
 |---|---|---|
-| Charger dicabut | `battery` | Render di Vega 8 + VA-API, tanpa shader/deband, disk dibaca per blok ±10 menit supaya HDD bisa diam |
+| Charger dicabut | `battery` | Render di Vega 8 + VA-API, tanpa shader/deband, disk dibaca per blok ±10 menit supaya HDD bisa diam, `target-colorspace-hint=no` supaya KWin (EDR) tidak mengambil alih backlight selama video diputar |
 | Charger dicolok | `full-performance` | Render di GTX 1050 + NVDEC, ArtCNN C4F16, deband, interpolasi (`display-resample` + `tscale=oversample`) supaya gerakan 24 fps halus di layar 60 Hz, cache lebih besar |
 
 Opsi ada di `script-opts/power-profile.conf`. Profil juga bisa dipanggil manual, termasuk
