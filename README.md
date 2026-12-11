@@ -77,7 +77,7 @@ Catatan Windows: `mpv.conf.low.windows` memaksa `d3d11-adapter="NVIDIA GeForce G
 - `power-profile.lua`
 - `sub-size-normalize.lua` (menjaga dialog ASS selalu seukuran `sub-font-size`; style catatan/papan tetap proporsional ke ukuran aslinya)
 - `show_chapters.lua`
-- [osc.lua](https://github.com/mpv-player/mpv/blob/master/player/lua/osc.lua)
+- `sub-osc-margin.lua` (menaikkan subtitle, termasuk ASS, di atas bar OSC bawaan selama bar tampil; OSC diatur di `script-opts/osc.conf`)
 
 ## Upscaler
 
