@@ -138,15 +138,10 @@ Folder `fonts/` juga berisi Lexend, yang saat ini tidak dipakai config.
 ## Lisensi
 
 `LICENSE` (Unlicense) hanya berlaku untuk file buatan repo ini: preset `mpv.conf.*`,
-`script-opts/`, serta `power-profile.lua`, `sub-osc-margin.lua`, dan `sub-size-normalize.lua`.
-File pihak ketiga tetap memakai lisensi aslinya. Repo ini hanya menyimpan file-file itu
-berdampingan (tidak menggabungkan kodenya), jadi lisensi permisif dan copyleft di bawah bisa
-dipakai bersama.
-
-`input.conf` sebagian besar (±80%) berisi komentar daftar shortcut bawaan dari
-[`etc/input.conf`](https://github.com/mpv-player/mpv/blob/master/etc/input.conf) mpv, jadi file ini
-mengikuti lisensi mpv (GPLv2+ untuk mpv secara keseluruhan, teks di
-[`licenses/GPL-2.0.txt`](licenses/GPL-2.0.txt)), bukan Unlicense.
+`input.conf`, `script-opts/`, serta `power-profile.lua`, `sub-osc-margin.lua`, dan
+`sub-size-normalize.lua`. File pihak ketiga tetap memakai lisensi aslinya. Repo ini hanya
+menyimpan file-file itu berdampingan (tidak menggabungkan kodenya), jadi lisensi permisif dan
+copyleft di bawah bisa dipakai bersama.
 
 ### Script
 
