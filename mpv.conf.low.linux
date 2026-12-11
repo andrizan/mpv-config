@@ -32,7 +32,6 @@ gpu-api=vulkan
 ## Untuk memaksa GTX 1050/NVDEC, pakai profile [nvidia-nvdec].
 hwdec=auto-safe
 hwdec-codecs=h264,hevc,vp8,vp9
-hwdec-extra-frames=6
 vd-lavc-threads=0
 
 ## Shader cache
@@ -140,7 +139,6 @@ profile-desc="Mode baterai: render di iGPU Vega + VA-API, tanpa FSR/deband"
 gpu-api=vulkan
 vulkan-device="AMD Radeon Vega 8 Graphics (RADV RAVEN)"
 hwdec=auto-safe
-hwdec-extra-frames=4
 video-sync=audio
 interpolation=no
 glsl-shaders=""
@@ -159,7 +157,10 @@ demuxer-max-bytes=150M
 demuxer-max-back-bytes=50M
 demuxer-readahead-secs=10
 stream-buffer-size=1M
-cache-secs=10
+## Baca HDD per blok: isi cache ±10 menit sekaligus (dibatasi demuxer-max-bytes),
+## lalu disk dibiarkan diam sampai sisa cache tinggal 60 detik.
+cache-secs=600
+demuxer-hysteresis-secs=60
 
 [baterai]
 profile-desc="Alias Indonesia untuk mode baterai"
@@ -176,7 +177,6 @@ vulkan-device="NVIDIA GeForce GTX 1050"
 ## Pulihkan ArtCNN yang dikosongkan [battery] saat charger dicolok di tengah pemutaran.
 glsl-shaders="~~/shaders/ArtCNN_C4F16.glsl"
 hwdec=nvdec,auto-safe
-hwdec-extra-frames=8
 video-sync=audio
 interpolation=no
 scale=spline36
@@ -201,6 +201,8 @@ demuxer-max-back-bytes=150M
 demuxer-readahead-secs=30
 stream-buffer-size=4M
 cache-secs=30
+## Matikan baca-per-blok dari [battery] saat charger dicolok di tengah pemutaran.
+demuxer-hysteresis-secs=0
 
 [full-performa]
 profile-desc="Alias Indonesia untuk full performance"
