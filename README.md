@@ -1,94 +1,138 @@
 # mpv-config
 
-Konfigurasi ini ditargetkan untuk [mpv v0.41.0](https://github.com/mpv-player/mpv/releases/tag/v0.41.0).
-Rilis ini sudah memakai `gpu-next` sebagai default dan lebih mengutamakan Vulkan hardware decoding saat tersedia.
+Konfigurasi [mpv](https://mpv.io) untuk menonton anime, dengan preset untuk laptop
+(Linux dan Windows) dan desktop Windows.
 
-## Config Path
+**Wajib mpv ≥ 0.42** ([v0.42.0](https://github.com/mpv-player/mpv/releases/tag/v0.42.0)).
+OSC yang dipakai adalah OSC bawaan, dan thumbnail thumbfast serta subtitle yang naik di atas
+bar baru didukung OSC bawaan mulai 0.42.
 
-Windows:
+## Instalasi
 
-```text
-%APPDATA%\mpv
-```
+Clone repo ini ke folder config mpv, lalu salin salah satu preset menjadi `mpv.conf`
+(`mpv.conf` sengaja tidak di-commit).
 
-Linux:
-
-```text
-~/.config/mpv
-```
-
-## Config Files
-
-Repo ini menyimpan preset, bukan `mpv.conf` aktif. File `mpv.conf` dibuat dengan menyalin salah satu preset berikut ke folder config mpv:
-
-- `mpv.conf.height`: konfigurasi high-end untuk RTX 4060 + Ryzen 9 9900X.
-- `mpv.conf.low.windows`: konfigurasi low Windows untuk HP Pavilion Gaming 15-ec0001ax, Ryzen 5 3550H, RAM 8GB, GTX 1050 3GB.
-- `mpv.conf.low.linux`: konfigurasi low Linux/CachyOS untuk laptop yang sama.
-
-Contoh Windows:
-
-```powershell
-Copy-Item .\mpv.conf.low.windows "$env:APPDATA\mpv\mpv.conf"
-```
-
-Contoh Linux:
+| OS | Folder config |
+|---|---|
+| Linux | `~/.config/mpv` |
+| Windows | `%APPDATA%\mpv` |
 
 ```sh
+# Linux
 cp ./mpv.conf.low.linux ~/.config/mpv/mpv.conf
 ```
 
-## Auto Power Profile
-
-`scripts/power-profile.lua` otomatis memilih profil berdasarkan status charger:
-
-- Charger dicabut: `battery`
-- Charging/AC tersambung: `full-performance`
-
-Deteksi:
-
-- Windows: membaca `System.Windows.Forms.SystemInformation.PowerStatus` lewat PowerShell.
-- Linux: membaca `/sys/class/power_supply`.
-
-Opsi ada di:
-
-```text
-script-opts/power-profile.conf
+```powershell
+# Windows
+Copy-Item .\mpv.conf.height "$env:APPDATA\mpv\mpv.conf"
 ```
 
-Profil bisa dipanggil manual:
+## Preset
 
-```powershell
+| Preset | Perangkat | Render | Decode | Upscaler default |
+|---|---|---|---|---|
+| `mpv.conf.height` | Desktop Windows 11: Ryzen 9 9900X, RTX 4060, DDR5 32 GB, NVMe Gen4 | Vulkan (`gpu-next`) di RTX 4060 | NVDEC, termasuk AV1 | ArtCNN C4F32 DS |
+| `mpv.conf.low.linux` | Laptop HP Pavilion Gaming 15-ec0001ax (CachyOS): Ryzen 5 3550H + Vega 8, GTX 1050 3 GB | Vulkan; GPU dipilih profil daya | VA-API (Vega) / NVDEC (GTX 1050) | ArtCNN C4F16 |
+| `mpv.conf.low.windows` | Laptop yang sama, di Windows | D3D11 | `d3d11va` | — |
+
+Catatan per preset:
+
+- **`mpv.conf.height`**: memakai `profile=gpu-hq`, `video-sync=display-resample`, dan
+  interpolasi. Profil tambahan: `4k-native`, `low-quality-source`, `performance`,
+  `max-quality`, `d3d11-fallback` (kalau Vulkan bermasalah), dan `streaming` (otomatis untuk
+  http/https/ytdl). `power-profile.lua` dimatikan karena desktop tidak punya baterai.
+- **`mpv.conf.low.linux`**: AV1 tetap di-decode CPU, karena GTX 1050 maupun Vega 8 tidak
+  mendukung decode AV1 di hardware.
+- **`mpv.conf.low.windows`**: profil `full-performance` memaksa
+  `d3d11-adapter="NVIDIA GeForce GTX 1050"`; ubah atau kosongkan kalau nama adapter berbeda.
+  Profil `vulkan-nvdec` dan `compat-auto` tersedia sebagai alternatif.
+
+## Profil daya otomatis (laptop)
+
+`scripts/power-profile.lua` memilih profil berdasarkan status charger, dicek tiap 10 detik
+(Linux: `/sys/class/power_supply`, Windows: PowerShell). Perpindahan profil langsung berlaku
+di tengah pemutaran, tanpa perlu membuka ulang mpv.
+
+| Status | Profil | Isi (`mpv.conf.low.linux`) |
+|---|---|---|
+| Charger dicabut | `battery` | Render di Vega 8 + VA-API, tanpa shader/deband, disk dibaca per blok ±10 menit supaya HDD bisa diam |
+| Charger dicolok | `full-performance` | Render di GTX 1050 + NVDEC, ArtCNN C4F16, deband, cache lebih besar |
+
+Opsi ada di `script-opts/power-profile.conf`. Profil juga bisa dipanggil manual, termasuk
+aliasnya (`baterai`, `bateray`, `full-performa`):
+
+```sh
 mpv --profile=battery "video.mkv"
 mpv --profile=full-performance "video.mkv"
-mpv --profile=bateray "video.mkv"
-mpv --profile=full-performa "video.mkv"
 ```
 
-Catatan Windows: `mpv.conf.low.windows` memaksa `d3d11-adapter="NVIDIA GeForce GTX 1050"` untuk mode full performance. Jika nama adapter berbeda, ubah atau kosongkan baris itu.
+## Shortcut
 
-## Plugin List
+| Tombol | Fungsi |
+|---|---|
+| Klik kanan / `Menu` / `Shift+F10` | Context menu bawaan mpv |
+| `Shift+Enter` | Buka/tutup playlist manager (`Enter` putar, `Backspace` hapus dari playlist, `←`/`→` pilih, `Esc` tutup) |
+| `Del` lalu `y` | Pindahkan file yang sedang diputar ke tempat sampah |
+| `c` | Tampilkan/sembunyikan daftar chapter |
+| `Ctrl+1` / `Ctrl+2` / `Ctrl+3` | Ganti shader ke NVScaler / FSR / ArtCNN C4F16 |
+| `Ctrl+0` | Matikan semua shader |
 
-- [pause-when-minimize.lua](https://github.com/mpv-player/mpv/blob/master/TOOLS/lua/pause-when-minimize.lua)
-- [change-OSD-media-title.lua](https://github.com/nmoorthy524/mpv-Change-OSD-Media-Title)
-- [delete_current_file.lua](https://github.com/stax76/mpv-scripts/blob/main/delete_current_file.lua)
-- [thumbfast.lua](https://github.com/po5/thumbfast) `%APPDATA%\mpv\script-opts\thumbfast.conf`
-- [playlistmanager.lua](https://github.com/jonniek/mpv-playlistmanager) `%APPDATA%\mpv\script-opts\playlistmanager.conf`
-- `power-profile.lua`
-- `sub-size-normalize.lua` (menjaga dialog ASS selalu seukuran `sub-font-size`; style catatan/papan tetap proporsional ke ukuran aslinya)
-- `show_chapters.lua`
-- `sub-osc-margin.lua` (menaikkan subtitle, termasuk ASS, di atas bar OSC bawaan selama bar tampil; OSC diatur di `script-opts/osc.conf`)
+Playlist dibuat otomatis dari folder file yang dibuka lewat opsi bawaan
+`autocreate-playlist=same`: hanya file sejenis yang masuk (video saja untuk folder anime,
+tanpa cover/OST), dengan urutan natural.
 
-## Upscaler
+## Script
 
-Pakai `mpv.conf.low.windows` atau `mpv.conf.low.linux` jika perangkat terbatas. Pakai `mpv.conf.height` untuk perangkat high-end.
+| Script | Sumber | Fungsi |
+|---|---|---|
+| `change-OSD-media-title.lua` | [nmoorthy524](https://github.com/nmoorthy524/mpv-Change-OSD-Media-Title), ditulis ulang | Judul berisi posisi playlist, persen, chapter, dan frame drop |
+| `delete_current_file.lua` | [stax76](https://github.com/stax76/mpv-scripts/blob/main/delete_current_file.lua), dipatch | Pindahkan file ke tempat sampah (Linux: Lua murni, tanpa `trash-cli`) |
+| `pause-when-minimize.lua` | [mpv TOOLS](https://github.com/mpv-player/mpv/blob/master/TOOLS/lua/pause-when-minimize.lua) | Pause saat jendela di-minimize |
+| `playlistmanager.lua` | [jonniek](https://github.com/jonniek/mpv-playlistmanager), dipatch | Playlist manager |
+| `power-profile.lua` | lokal | Profil daya otomatis |
+| `show_chapters.lua` | dipatch | Daftar chapter di pojok kiri bawah |
+| `sub-osc-margin.lua` | lokal | Menaikkan subtitle (termasuk ASS) di atas bar OSC selama bar tampil |
+| `sub-size-normalize.lua` | lokal | Menjaga dialog ASS selalu seukuran `sub-font-size`; style catatan/papan tetap proporsional |
+| `thumbfast.lua` | [po5](https://github.com/po5/thumbfast), dipatch | Thumbnail saat hover seekbar, lewat OSC Preview API |
 
-- [FSR](https://gist.github.com/agyild/82219c545228d70c5604f865ce0b0ce5) (AMD FidelityFX Super Resolution v1.0.2)
-- [nnedi3](https://github.com/bjin/mpv-prescalers/blob/master/compute/nnedi3-nns128-win8x4.hook) (nnedi3-nns128-win8x4)
-- [ArtCNN](https://github.com/Artoriuz/ArtCNN/blob/main/GLSL/ArtCNN_C4F32.glsl) (ArtCNN-C4F32)
-- [ArtCNN](https://github.com/Artoriuz/ArtCNN/blob/main/GLSL/ArtCNN_C4F32_DS.glsl) (ArtCNN-C4F32-DS, denoise + sharpen; satu-satunya shader yang dipakai `mpv.conf.height`)
-- [ArtCNN](https://github.com/Artoriuz/ArtCNN/blob/main/GLSL/ArtCNN_C4F16.glsl) (ArtCNN-C4F16, default di `mpv.conf.low.linux`; `Ctrl+3`)
-<!-- - [NVScaler](https://gist.github.com/agyild/7e8951915b2bf24526a9343d951db214) (NVIDIA Image Scaling v1.0.2) -->
+Pengaturan script dan fitur bawaan ada di `script-opts/`: `osc.conf` (OSC bawaan, layout
+bottombar), `context_menu.conf` (ukuran font menu klik kanan), `playlistmanager.conf`,
+`power-profile.conf`, dan `thumbfast.conf`.
 
-## UI Rich
+### Patch lokal di script pihak ketiga
 
-- [uosc](https://github.com/tomasklaen/uosc) (Feature-rich minimalist proximity-based UI for MPV player.)
+Kalau script di bawah di-update dari sumbernya, pasang ulang patch berikut:
+
+- `playlistmanager.lua`: perhitungan otomatis `showamount` memakai 1,1× tinggi baris, supaya
+  item terakhir tidak terpotong (simbol `○●▷` memakai font cadangan yang lebih tinggi).
+- `thumbfast.lua`: thumbnail diposisikan dengan sisi bawah di kotak preview OSC, supaya tidak
+  menutupi bar.
+- `change-OSD-media-title.lua`: judul hanya ditulis saat teksnya berubah, bukan tiap frame.
+- `show_chapters.lua`: memakai `mp.create_osd_overlay` sebagai pengganti `mp.set_osd_ass`.
+- `delete_current_file.lua`: di Linux, file dipindah ke tempat sampah FreeDesktop dengan Lua murni
+  (tempat sampah home untuk file di filesystem yang sama, `<drive>/.Trash-<uid>` untuk drive
+  lain), jadi tidak butuh `trash-cli`. File hanya dihapus dari playlist kalau pemindahan berhasil.
+
+## Shader
+
+| Shader | Dipakai |
+|---|---|
+| [ArtCNN C4F32 DS](https://github.com/Artoriuz/ArtCNN) | Default `mpv.conf.height` (denoise + sharpen) |
+| [ArtCNN C4F16](https://github.com/Artoriuz/ArtCNN) | Default `mpv.conf.low.linux`, `Ctrl+3` |
+| [FSR](https://gist.github.com/agyild/82219c545228d70c5604f865ce0b0ce5) (AMD FidelityFX Super Resolution 1.0.2) | `Ctrl+2` |
+| [NVScaler](https://gist.github.com/agyild/7e8951915b2bf24526a9343d951db214) (NVIDIA Image Scaling 1.0.2) | `Ctrl+1` |
+| ArtCNN C4F32, [nnedi3](https://github.com/bjin/mpv-prescalers) (nns128-win8x4), NVSharpen | Tersedia, tidak dipakai default |
+
+Shader ArtCNN hanya aktif kalau output ≥ 1,3× resolusi sumber, jadi video yang sudah setinggi
+layar tidak ikut di-upscale.
+
+## Subtitle dan font
+
+Semua style subtitle memakai **Gandhi Sans** tebal dari `fonts/` dengan
+`sub-ass-override=scale`, jadi ukuran dan warna style asli (catatan, papan) tetap dipertahankan.
+Folder `fonts/` juga berisi Lexend, yang saat ini tidak dipakai config.
+
+## Lihat juga
+
+- [uosc](https://github.com/tomasklaen/uosc): alternatif UI yang lebih lengkap. Tidak dipakai
+  config ini.
