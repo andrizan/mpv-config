@@ -1,4 +1,5 @@
 -- Set media-title to "[pos/count] filename • N% completed • Chapter: ... • N dropped frames".
+-- Title format inspired by https://github.com/nmoorthy524/mpv-Change-OSD-Media-Title
 --
 -- percent-pos changes on every frame, so build the title from the values the
 -- observers deliver (no extra property reads) and only write force-media-title

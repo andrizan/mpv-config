@@ -85,7 +85,7 @@ audio di folder yang sama tidak ikut), dengan urutan natural.
 
 | Script | Sumber | Fungsi |
 |---|---|---|
-| `change-OSD-media-title.lua` | [nmoorthy524](https://github.com/nmoorthy524/mpv-Change-OSD-Media-Title), ditulis ulang | Judul berisi posisi playlist, persen, chapter, dan frame drop |
+| `change-OSD-media-title.lua` | lokal, terinspirasi dari [nmoorthy524](https://github.com/nmoorthy524/mpv-Change-OSD-Media-Title) | Judul berisi posisi playlist, persen, chapter, dan frame drop |
 | `delete_current_file.lua` | [stax76](https://github.com/stax76/mpv-scripts/blob/main/delete_current_file.lua), dipatch | Pindahkan file ke tempat sampah (Linux: Lua murni, tanpa `trash-cli`) |
 | `pause-when-minimize.lua` | [mpv TOOLS](https://github.com/mpv-player/mpv/blob/master/TOOLS/lua/pause-when-minimize.lua) | Pause saat jendela di-minimize |
 | `playlistmanager.lua` | [jonniek](https://github.com/jonniek/mpv-playlistmanager), dipatch | Playlist manager |
@@ -110,7 +110,6 @@ Kalau script di bawah di-update dari sumbernya, pasang ulang patch berikut:
   tambahan lokal. Tanpa blok itu, thumbnail tidak muncul di OSC bawaan. Blok itu juga
   memosisikan thumbnail dengan sisi bawah di kotak preview OSC, supaya tidak menutupi bar.
   Saat update, terapkan perubahan upstream ke file ini, jangan menimpanya.
-- `change-OSD-media-title.lua`: judul hanya ditulis saat teksnya berubah, bukan tiap frame.
 - `show_chapters.lua`: memakai `mp.create_osd_overlay` sebagai pengganti `mp.set_osd_ass`.
 - `delete_current_file.lua`: di Linux, file dipindah ke tempat sampah FreeDesktop dengan Lua murni
   (tempat sampah home untuk file di filesystem yang sama, `<drive>/.Trash-<uid>` untuk drive
@@ -138,10 +137,10 @@ Folder `fonts/` juga berisi Lexend, yang saat ini tidak dipakai config.
 ## Lisensi
 
 `LICENSE` (Unlicense) hanya berlaku untuk file buatan repo ini: preset `mpv.conf.*`,
-`input.conf`, `script-opts/`, serta `power-profile.lua`, `sub-osc-margin.lua`, dan
-`sub-size-normalize.lua`. File pihak ketiga tetap memakai lisensi aslinya. Repo ini hanya
-menyimpan file-file itu berdampingan (tidak menggabungkan kodenya), jadi lisensi permisif dan
-copyleft di bawah bisa dipakai bersama.
+`input.conf`, `script-opts/`, serta `change-OSD-media-title.lua`, `power-profile.lua`,
+`sub-osc-margin.lua`, dan `sub-size-normalize.lua`. File pihak ketiga tetap memakai lisensi
+aslinya. Repo ini hanya menyimpan file-file itu berdampingan (tidak menggabungkan kodenya), jadi
+lisensi permisif dan copyleft di bawah bisa dipakai bersama.
 
 ### Script
 
@@ -152,7 +151,6 @@ copyleft di bawah bisa dipakai bersama.
 | `show_chapters.lua` | MIT, © 2018 oltodosel, dimodifikasi | [`licenses/show_chapters-MIT.txt`](licenses/show_chapters-MIT.txt) |
 | `thumbfast.lua` | MPL-2.0 (po5), dimodifikasi | [`licenses/MPL-2.0.txt`](licenses/MPL-2.0.txt) (pemberitahuan MPL juga ada di header script) |
 | `playlistmanager.lua` | Unlicense (jonniek) | Tidak wajib disertakan |
-| `change-OSD-media-title.lua` | Repo asal tidak mencantumkan lisensi; file ini sudah ditulis ulang dan hanya mempertahankan format judulnya | — |
 
 Teks lisensi script disimpan di `licenses/`, bukan di `scripts/`, karena mpv mencoba memuat setiap
 file di `scripts/` sebagai script.
