@@ -165,15 +165,13 @@ file di `scripts/` sebagai script.
 
 ### Font
 
-Teks lisensi disertakan di samping file fontnya:
-
 | Font | Pembuat | Lisensi |
 |---|---|---|
-| Gandhi Sans | Librerías Gandhi S.A. de C.V. (desain: Cristóbal Henestrosa & Raúl Plancarte) | [`fonts/GandhiSans-LICENSE.txt`](fonts/GandhiSans-LICENSE.txt): gratis dipakai dan didistribusikan, tetapi tidak boleh dimodifikasi atau dijual |
-| [Lexend](https://github.com/googlefonts/lexend) | The Lexend Project Authors (Bonnie Shaver-Troup, Thomas Jockin) | [SIL Open Font License 1.1](fonts/Lexend-OFL.txt) |
+| Gandhi Sans | Librerías Gandhi S.A. de C.V. (desain: Cristóbal Henestrosa & Raúl Plancarte) | [`licenses/GandhiSans-LICENSE.txt`](licenses/GandhiSans-LICENSE.txt): gratis dipakai dan didistribusikan, tetapi tidak boleh dimodifikasi atau dijual |
+| [Lexend](https://github.com/googlefonts/lexend) | The Lexend Project Authors (Bonnie Shaver-Troup, Thomas Jockin) | [SIL Open Font License 1.1](licenses/Lexend-OFL.txt) |
 
-File `.txt` di `fonts/` aman: libass hanya memuat file font yang valid, dan file lain diabaikan tanpa
-peringatan.
+Teks lisensi font juga disimpan di `licenses/`, bukan di `fonts/`: libass mencoba memuat setiap file
+di `fonts/` sebagai font dan mencatat error untuk file yang bukan font.
 
 ## Lihat juga
 
