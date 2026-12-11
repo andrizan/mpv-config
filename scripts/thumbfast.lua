@@ -954,7 +954,25 @@ mp.observe_property("user-data/osc/draw-preview", "native", function(_, req)
     local time = req["hover-sec"]
     if time == nil then return end
 
-    thumb(time, req.x or "", req.y or "")
+    local px, py = req.x, req.y
+    -- The OSC sizes its preview box from its own max_thumb_size, but the
+    -- thumbnail is drawn at thumbfast's size (max_width/max_height scaled by
+    -- display-hidpi-scale), which can be taller and spill over the OSC bar.
+    -- Keep the thumbnail's bottom edge on the box's bottom edge and centre it
+    -- horizontally on the box, clamped to the window.
+    if px and py and req.w and req.h then
+        local tw = (real_w or effective_w) * options.scale_factor
+        local th = (real_h or effective_h) * options.scale_factor
+        local osd_w = mp.get_property_number("osd-width", 0)
+        px = px + (req.w - tw) / 2
+        if osd_w > tw then
+            px = math.min(px, osd_w - tw)
+        end
+        px = math.max(0, px)
+        py = math.max(0, py + req.h - th)
+    end
+
+    thumb(time, px or "", py or "")
 end)
 
 mp.register_event("file-loaded", file_load)
