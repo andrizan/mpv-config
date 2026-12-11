@@ -68,7 +68,6 @@ Catatan Windows: `mpv.conf.low.windows` memaksa `d3d11-adapter="NVIDIA GeForce G
 
 ## Plugin List
 
-- [autoload.lua](https://github.com/mpv-player/mpv/blob/master/TOOLS/lua/autoload.lua)
 - [pause-when-minimize.lua](https://github.com/mpv-player/mpv/blob/master/TOOLS/lua/pause-when-minimize.lua)
 - [change-OSD-media-title.lua](https://github.com/nmoorthy524/mpv-Change-OSD-Media-Title)
 - [delete_current_file.lua](https://github.com/stax76/mpv-scripts/blob/main/delete_current_file.lua)

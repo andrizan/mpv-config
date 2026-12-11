@@ -24,6 +24,9 @@ osd-font-size=32
 osd-bar-h=2
 osd-border-size=1
 title='${media-title} - mpv'
+## Playlist dari folder file yang dibuka (bawaan mpv, pengganti autoload.lua).
+## "same": hanya file sejenis, jadi cover/OST tidak ikut masuk playlist anime.
+autocreate-playlist=same
 keep-open=yes
 force-window=immediate
 
