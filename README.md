@@ -105,8 +105,11 @@ Kalau script di bawah di-update dari sumbernya, pasang ulang patch berikut:
 
 - `playlistmanager.lua`: perhitungan otomatis `showamount` memakai 1,1× tinggi baris, supaya
   item terakhir tidak terpotong (simbol `○●▷` memakai font cadangan yang lebih tinggi).
-- `thumbfast.lua`: thumbnail diposisikan dengan sisi bawah di kotak preview OSC, supaya tidak
-  menutupi bar.
+- `thumbfast.lua`: thumbfast upstream (sampai commit `3b02f84`) belum mendukung OSC Preview API,
+  jadi blok `mp.observe_property("user-data/osc/draw-preview", ...)` di akhir script adalah
+  tambahan lokal. Tanpa blok itu, thumbnail tidak muncul di OSC bawaan. Blok itu juga
+  memosisikan thumbnail dengan sisi bawah di kotak preview OSC, supaya tidak menutupi bar.
+  Saat update, terapkan perubahan upstream ke file ini, jangan menimpanya.
 - `change-OSD-media-title.lua`: judul hanya ditulis saat teksnya berubah, bukan tiap frame.
 - `show_chapters.lua`: memakai `mp.create_osd_overlay` sebagai pengganti `mp.set_osd_ass`.
 - `delete_current_file.lua`: di Linux, file dipindah ke tempat sampah FreeDesktop dengan Lua murni
