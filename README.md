@@ -1,7 +1,7 @@
 # mpv-config
 
-Konfigurasi [mpv](https://mpv.io) untuk menonton anime, dengan preset untuk laptop
-(Linux dan Windows) dan desktop Windows.
+Konfigurasi [mpv](https://mpv.io) dengan preset untuk laptop (Linux dan Windows) dan
+desktop Windows.
 
 **Wajib mpv ≥ 0.42** ([v0.42.0](https://github.com/mpv-player/mpv/releases/tag/v0.42.0)).
 OSC yang dipakai adalah OSC bawaan, dan thumbnail thumbfast serta subtitle yang naik di atas
@@ -78,8 +78,8 @@ mpv --profile=full-performance "video.mkv"
 | `Ctrl+0` | Matikan semua shader |
 
 Playlist dibuat otomatis dari folder file yang dibuka lewat opsi bawaan
-`autocreate-playlist=same`: hanya file sejenis yang masuk (video saja untuk folder anime,
-tanpa cover/OST), dengan urutan natural.
+`autocreate-playlist=same`: hanya file sejenis yang masuk (saat membuka video, gambar dan
+audio di folder yang sama tidak ikut), dengan urutan natural.
 
 ## Script
 
