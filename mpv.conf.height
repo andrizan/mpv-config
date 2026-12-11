@@ -1,6 +1,8 @@
 ## ===================================================================
-## MPV Configuration - Optimized untuk mpv v0.41.0
+## MPV Configuration - Optimized untuk mpv v0.42.0
 ## RTX 4060 + Ryzen 9 9900X, default stabil di Windows
+## Wajib mpv >= 0.42: OSC bawaan (script-opts/osc.conf) butuh dynamic_margins dan
+## OSC Preview API untuk thumbnail thumbfast; scripts/osc.lua kustom sudah dihapus.
 ## ===================================================================
 
 ## gpu-hq sudah mengatur scale, dither-depth, error-diffusion, dan sigmoid/linear/correct-downscaling;
