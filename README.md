@@ -124,7 +124,7 @@ Kalau script di bawah di-update dari sumbernya, pasang ulang patch berikut:
 | [ArtCNN C4F16](https://github.com/Artoriuz/ArtCNN) | Default `mpv.conf.low.linux`, `Ctrl+3` |
 | [FSR](https://gist.github.com/agyild/82219c545228d70c5604f865ce0b0ce5) (AMD FidelityFX Super Resolution 1.0.2) | `Ctrl+2` |
 | [NVScaler](https://gist.github.com/agyild/7e8951915b2bf24526a9343d951db214) (NVIDIA Image Scaling 1.0.2) | `Ctrl+1` |
-| ArtCNN C4F32, [nnedi3](https://github.com/bjin/mpv-prescalers) (nns128-win8x4), NVSharpen | Tersedia, tidak dipakai default |
+| ArtCNN C4F32, NVSharpen | Tersedia, tidak dipakai default |
 
 Shader ArtCNN hanya aktif kalau output ≥ 1,3× resolusi sumber, jadi video yang sudah setinggi
 layar tidak ikut di-upscale.
@@ -169,7 +169,6 @@ file di `scripts/` sebagai script.
 | `ArtCNN_C4F16.glsl`, `ArtCNN_C4F32.glsl`, `ArtCNN_C4F32_DS.glsl` | MIT, © 2024 Joao Chrisostomo, Kacper Michajłow | Di header file |
 | `FSR.glsl` | MIT, © 2021 Advanced Micro Devices (port mpv oleh agyild) | Di header file |
 | `NVScaler.glsl`, `NVSharpen.glsl` | MIT, © 2022 NVIDIA Corporation | Di header file |
-| `nnedi3-nns128-win8x4.hook` | LGPL-3.0 atau lebih baru (bjin) | [`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt) dan [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt) (LGPLv3 dibangun di atas GPLv3) |
 
 ### Font
 
