@@ -50,7 +50,8 @@ Catatan per preset:
 ## Profil daya otomatis (laptop)
 
 `scripts/power-profile.lua` memilih profil berdasarkan status charger, dicek tiap 10 detik
-(Linux: `/sys/class/power_supply`, Windows: PowerShell). Perpindahan profil langsung berlaku
+(Linux: `/sys/class/power_supply`, Windows: `GetSystemPowerStatus` lewat LuaJIT FFI, tanpa membuka
+PowerShell; PowerShell hanya cadangan kalau mpv tidak memakai LuaJIT). Perpindahan profil langsung berlaku
 di tengah pemutaran, tanpa perlu membuka ulang mpv.
 
 | Status | Profil | Isi (`mpv.conf.low.linux`) |
@@ -87,7 +88,7 @@ berikutnya sudah dibuka sebelum file sekarang selesai, jadi pindah episode lebih
 | Script | Sumber | Fungsi |
 |---|---|---|
 | `change-OSD-media-title.lua` | lokal, terinspirasi dari [nmoorthy524](https://github.com/nmoorthy524/mpv-Change-OSD-Media-Title) | Judul berisi posisi playlist, persen, chapter, dan frame drop |
-| `delete_current_file.lua` | [stax76](https://github.com/stax76/mpv-scripts/blob/main/delete_current_file.lua), dipatch | Pindahkan file ke tempat sampah (Linux: Lua murni, tanpa `trash-cli`) |
+| `delete_current_file.lua` | [stax76](https://github.com/stax76/mpv-scripts/blob/main/delete_current_file.lua), dipatch | Pindahkan file ke tempat sampah (Linux: Lua murni, tanpa `trash-cli`; Windows: Recycle Bin lewat LuaJIT FFI) |
 | `pause-when-minimize.lua` | [mpv TOOLS](https://github.com/mpv-player/mpv/blob/master/TOOLS/lua/pause-when-minimize.lua) | Pause saat jendela di-minimize |
 | `playlistmanager.lua` | [jonniek](https://github.com/jonniek/mpv-playlistmanager), dipatch | Playlist manager |
 | `power-profile.lua` | lokal | Profil daya otomatis |
@@ -111,10 +112,14 @@ Kalau script di bawah di-update dari sumbernya, pasang ulang patch berikut:
   tambahan lokal. Tanpa blok itu, thumbnail tidak muncul di OSC bawaan. Blok itu juga
   memosisikan thumbnail dengan sisi bawah di kotak preview OSC, supaya tidak menutupi bar.
   Saat update, terapkan perubahan upstream ke file ini, jangan menimpanya.
-- `show_chapters.lua`: memakai `mp.create_osd_overlay` sebagai pengganti `mp.set_osd_ass`.
+- `show_chapters.lua`: memakai `mp.create_osd_overlay` sebagai pengganti `mp.set_osd_ass`, dan
+  mengenali path Windows (huruf drive, UNC, `\`) di judul chapter dan `AUTOSTART_IN_PATHS`.
 - `delete_current_file.lua`: di Linux, file dipindah ke tempat sampah FreeDesktop dengan Lua murni
   (tempat sampah home untuk file di filesystem yang sama, `<drive>/.Trash-<uid>` untuk drive
-  lain), jadi tidak butuh `trash-cli`. File hanya dihapus dari playlist kalau pemindahan berhasil.
+  lain), jadi tidak butuh `trash-cli`. Di Windows, file dipindah ke Recycle Bin lewat
+  `SHFileOperationW` (LuaJIT FFI) tanpa PowerShell; file yang tidak muat di Recycle Bin meminta
+  konfirmasi sebelum dihapus permanen. Di kedua OS, file hanya dihapus dari playlist kalau
+  pemindahan berhasil. Pesan diterima lewat `mp.register_script_message`.
 
 ## Shader
 
