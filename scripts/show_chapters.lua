@@ -3,7 +3,8 @@
 --
 -- Source: https://gh.ali360.cloudns.ch/oltodosel/mpv-scripts (show_chapters.lua)
 -- Copyright (c) 2018 oltodosel, MIT License (see licenses/show_chapters-MIT.txt).
--- Local changes: HOTKEY 'Meta+c' -> 'c'; mp.set_osd_ass replaced with an OSD overlay.
+-- Local changes: HOTKEY 'Meta+c' -> 'c'; mp.set_osd_ass replaced with an OSD overlay;
+-- Windows paths handled in chapter titles and AUTOSTART_IN_PATHS.
 
 ----------------------------------------
 CHAPTERS_TO_SHOW = 10
@@ -21,6 +22,7 @@ AUTOSTART_IN_PATHS = {
 ----------------------------------------
 
 local assdraw = require('mp.assdraw')
+local utils = require('mp.utils')
 -- mp.set_osd_ass is the legacy API; an OSD overlay is its replacement.
 local overlay = mp.create_osd_overlay("ass-events")
 
@@ -97,9 +99,10 @@ function show_chapters()
                 ass:append('{\\fscy' .. tostring(FONT_SCALE_inactive_chapters) .. '}')
             end
 
-            -- removing paths
-            if string.sub(title, 1, 1) == '/' then
-                title = title:match('.+/(.*)$')
+            -- removing paths (POSIX, Windows drive letter or UNC)
+            if title:find('^/') or title:find('^%a:[/\\]') or title:find('^\\\\') then
+                local _, name = utils.split_path(title)
+                title = name
             end
 
             speed = mp.get_property_number("speed")
@@ -124,6 +127,9 @@ function started()
     if pth == nil then
         return
     end
+
+    -- AUTOSTART_IN_PATHS use '/', so match Windows paths with '/' too.
+    pth = pth:gsub('\\', '/')
 
     for i, i_path in pairs(AUTOSTART_IN_PATHS) do
 		if pth:find(i_path) then

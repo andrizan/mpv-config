@@ -108,8 +108,47 @@ local function detect_linux_power_mode()
     return nil
 end
 
+-- Windows: read the AC line status with GetSystemPowerStatus (kernel32) through
+-- LuaJIT ffi, instead of starting PowerShell on every poll.
+local ac_line_status
+if is_windows then
+    local ok_ffi, ffi = pcall(require, "ffi")
+    if ok_ffi and pcall(ffi.cdef, [[
+        typedef struct {
+            uint8_t ACLineStatus;
+            uint8_t BatteryFlag;
+            uint8_t BatteryLifePercent;
+            uint8_t SystemStatusFlag;
+            uint32_t BatteryLifeTime;
+            uint32_t BatteryFullLifeTime;
+        } SYSTEM_POWER_STATUS;
+        int __stdcall GetSystemPowerStatus(SYSTEM_POWER_STATUS *lpSystemPowerStatus);
+    ]]) then
+        local status = ffi.new("SYSTEM_POWER_STATUS")
+        ac_line_status = function()
+            if ffi.C.GetSystemPowerStatus(status) == 0 then
+                return nil
+            end
+            return status.ACLineStatus
+        end
+    end
+end
+
 local function detect_windows_power_mode()
-    local result = utils.subprocess({
+    if ac_line_status then
+        -- 0 = offline, 1 = online, 255 = unknown.
+        local line = ac_line_status()
+        if line == 0 then
+            return "battery"
+        elseif line == 1 then
+            return "charging"
+        end
+        return nil
+    end
+
+    -- Fallback without LuaJIT ffi.
+    local result = mp.command_native({
+        name = "subprocess",
         args = {
             "powershell.exe",
             "-NoProfile",
@@ -122,8 +161,7 @@ local function detect_windows_power_mode()
         },
         playback_only = false,
         capture_stdout = true,
-        capture_stderr = false,
-        max_size = 64,
+        capture_size = 64,
     })
 
     if not result or result.status ~= 0 then
